@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Valentine ❤️</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd9e6, #fff3f8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      padding: 28px 22px;
+      max-width: 420px;
+      width: 100%;
+      animation: fadeIn 1.3s ease;
+    }
+
+    h1 {
+      font-size: 26px;
+      color: #a0004d;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #5a0030;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 14px 32px;
+      font-size: 16px;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s ease;
+      margin: 10px;
+    }
+
+    #yesBtn {
+      background: #ff4d88;
+      color: white;
+      box-shadow: 0 12px 25px rgba(255, 77, 136, 0.45);
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #noBtn {
+      background: white;
+      color: #ff4d88;
+      border: 2px solid #ff4d88;
+      position: absolute;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* LOVE SCREEN */
+    .love-screen {
+      background: radial-gradient(circle at top, #ffe4ef, #fff0f6);
+      border-radius: 22px;
+      padding: 34px 22px;
+      box-shadow: 0 22px 45px rgba(255, 77, 136, 0.28);
+      animation: fadeIn 1.4s ease;
+    }
+
+    .romantic-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: #7a003c;
+      line-height: 1.65;
+      opacity: 0;
+      margin-bottom: 20px;
+    }
+
+    .line1 {
+      animation: fadeInUp 1.2s ease forwards;
+    }
+
+    .line2 {
+      animation: fadeInUp 1.2s ease forwards;
+      animation-delay: 1.4s;
+    }
+
+    .line3 {
+      animation: fadeInUp 1.2s ease forwards;
+      animation-delay: 2.8s;
+      font-weight: 600;
+    }
+
+    .valentine-tag {
+      margin-top: 18px;
+      font-size: 17px;
+      color: #b30059;
+      font-weight: 600;
+      opacity: 0;
+      animation: pulse 2s infinite;
+      animation-delay: 4.2s;
+      animation-fill-mode: forwards;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      font-size: 18px;
+      animation: floatUp 6s linear infinite;
+      color: rgba(255, 77, 136, 0.4);
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(0.9);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 24px; }
+      p { font-size: 17px; }
+      .romantic-text { font-size: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- QUESTION SCREEN -->
+  <div class="container" id="questionScreen">
+    <h1>After 8 years of marriage…</h1>
+    <p>Will you still be my Valentine? ❤️</p>
+
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😏</button>
+  </div>
+
+  <!-- LOVE SCREEN -->
+  <div class="container hidden love-screen" id="loveScreen">
+    <div class="romantic-text line1">
+      After 8 years…  
+      my heart still looks for you first.
+    </div>
+
+    <div class="romantic-text line2">
+      You are my calm, my laughter,  
+      and the love I never get tired of choosing.
+    </div>
+
+    <div class="romantic-text line3">
+      So today, like every day —  
+      it will always be you. ❤️
+    </div>
+
+    <div class="valentine-tag">
+      Happy Valentine’s Day, my love 🌹
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const questionScreen = document.getElementById("questionScreen");
+    const loveScreen = document.getElementById("loveScreen");
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 120);
+      const y = Math.random() * (window.innerHeight - 60);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    yesBtn.addEventListener("click", () => {
+      questionScreen.classList.add("hidden");
+      loveScreen.classList.remove("hidden");
+      createHearts();
+      document.body.style.background =
+        "linear-gradient(135deg, #ffe0ec, #fff5f9)";
+    });
+
+    function createHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 12 + 14 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }, 280);
+    }
+  </script>
+
+</body>
+</html>
